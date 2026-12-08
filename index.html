@@ -104,6 +104,51 @@ input,select{width:100%;font:16px Inter,sans-serif;padding:12px;border-radius:12
 .note{font-size:13px;color:var(--mut);text-align:center;margin-top:14px}
 .banner{background:color-mix(in srgb,var(--ye) 22%,transparent);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 .money{white-space:nowrap;font-weight:600}
+/* layout compacto para celular */
+body{font-size:15px;line-height:1.4}
+.app{padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 120px)}
+h1{font-size:25px}
+h2{font-size:16px;margin:18px 0 8px}
+.sub{font-size:13px;margin-top:3px}
+.top{margin-bottom:12px}
+.card{padding:8px 12px;border-radius:16px}
+.card>.empty{padding:16px 6px}
+.grid2{gap:8px}
+.tile{min-height:76px;padding:11px 12px;border-radius:16px;gap:2px}
+.tile .num{font-size:24px}
+.tile small{font-size:12.5px;line-height:1.3}
+.row{padding:9px 0;gap:10px}
+.row .t span{font-size:13px}
+.chk{width:24px;height:24px;font-size:13px}
+.tag{font-size:12px;padding:2px 7px}
+.seg{padding:3px;margin-bottom:10px;border-radius:12px}
+.seg button{font-size:13.5px;padding:8px 4px;border-radius:9px}
+.btn{padding:9px 14px;font-size:14px;min-height:40px;border-radius:11px}
+.btn.sm{padding:6px 10px;min-height:32px;font-size:13px}
+.empty b{font-size:15px}
+.empty{font-size:13px}
+.nav{padding-top:3px}
+.nav button{font-size:11px;padding:5px 0;gap:2px}
+.nav svg{width:21px;height:21px}
+.fab{width:52px;height:52px;border-radius:17px;font-size:28px;bottom:calc(env(safe-area-inset-bottom,0px) + 70px)}
+.week{gap:4px}
+.week button{padding:6px 0;font-size:11.5px;border-radius:12px}
+.week button .num{font-size:16px}
+.ev{grid-template-columns:58px minmax(0,1fr);padding:9px 0;gap:10px}
+.ev .num{font-size:18px}
+.day{font-size:13px;margin-top:12px}
+.dash{padding:12px 12px 12px;border-radius:18px}
+.gauge{max-height:160px}
+.dash .figs{gap:8px}
+.dash .figs div{padding:9px 10px;border-radius:12px}
+.dash .figs .num{font-size:17px}
+.km{padding:7px 10px;margin-top:8px;border-radius:12px}
+.km input{min-height:38px;padding:7px 10px}
+.bar{height:7px;margin:7px 0 4px}
+label{font-size:13px;margin:9px 0 4px}
+input,select{padding:9px 11px;min-height:42px;border-radius:10px}
+.sheet form{padding-top:16px}
+.acts{gap:8px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -181,7 +226,7 @@ function vHoje(){const tasks=all('task').filter(t=>!t.done),todayT=tasks.filter(
  <div class="grid2">
  <button class="tile" style="background:var(--co)" data-go="listas" data-seg="task"><span class="num">${tasks.length}</span><small>tarefas abertas${todayT.length?` · ${todayT.length} para hoje`:''}</small></button>
  <button class="tile" style="background:var(--gr)" data-go="listas" data-seg="shop"><span class="num">${shop.length}</span><small>compras do dia a dia${all('want').filter(w=>!w.done).length?` · ${all('want').filter(w=>!w.done).length} a longo prazo`:''}</small></button>
- <button class="tile" style="background:var(--or);grid-column:1/-1;min-height:96px" data-go="agenda"><span class="num">${evs.length}</span><small>compromissos hoje${nextEv&&!evs.length?` · próximo ${esc(rel(nextEv.data))}`:''}</small></button>
+ <button class="tile" style="background:var(--or);grid-column:1/-1;min-height:64px" data-go="agenda"><span class="num">${evs.length}</span><small>compromissos hoje${nextEv&&!evs.length?` · próximo ${esc(rel(nextEv.data))}`:''}</small></button>
  </div>
  <h2>Para hoje</h2><div class="card">${todayT.length||evs.length?evs.map(evRow).join('')+todayT.map(taskRow).join(''):empty('Nada marcado para hoje','Tarefas com prazo e compromissos de hoje aparecem aqui.')}</div>
  ${goals.length?`<h2>Planos de compra</h2><div class="card">${goals.slice(0,3).map(g=>{const p=Math.min(1,(+g.guardado||0)/(+g.alvo||1));return`<div data-go="planos" style="cursor:pointer;padding:6px 0"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(g.titulo)}</b><span class="money">${Math.round(p*100)}%</span></div><div class="bar" style="--c:var(--ye)"><i style="width:${p*100}%"></i></div></div>`}).join('')}</div>`:''}
