@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Minha Vida em Dia</title>
 <meta name="description" content="Tarefas, compras, agenda, planos de compra e custos da moto.">
 <meta name="theme-color" content="#000000">
@@ -147,7 +147,8 @@ h2{font-size:16px;margin:18px 0 8px}
 .bar{height:7px;margin:7px 0 4px}
 label{font-size:13px;margin:9px 0 4px}
 input,select{padding:9px 11px;min-height:42px;border-radius:10px}
-.sheet form{padding-top:16px}
+.sheet form{padding-top:16px;max-height:92dvh;overscroll-behavior:contain;scroll-padding:24px}
+.sheet{transition:bottom .15s}
 .acts{gap:8px;margin-top:12px}
 </style>
 </head>
@@ -322,6 +323,12 @@ document.getElementById('fab').onclick=()=>openSheet(fabKind());
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-add]');if(!f)return;e.preventDefault();const v=parseFloat(f.v.value);if(!v)return;const o={...items.get(f.dataset.add)};o.guardado=Math.round(((+o.guardado||0)+v)*100)/100;save(o)});
 document.addEventListener('change',e=>{if(e.target.id==='km'){const c={...cfg()};c.km=+e.target.value||0;save(c)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('sheet').hidden){const s=document.getElementById('sheet');s.hidden=true;s.innerHTML=''}});
+/* teclado: mantém o formulário acima do teclado e rola até o campo tocado */
+const vv=window.visualViewport;
+const fitKb=()=>{const sh=document.getElementById('sheet');if(!vv||!sh)return;const kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);sh.style.bottom=kb+'px';const f=sh.querySelector('form');if(f)f.style.maxHeight=Math.round(vv.height*0.94)+'px'};
+if(vv){vv.addEventListener('resize',fitKb);vv.addEventListener('scroll',fitKb)}
+document.addEventListener('focusin',e=>{const el=e.target;if(!el.matches||!el.matches('input,select,textarea'))return;
+ const go=()=>{fitKb();try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){el.scrollIntoView()}};setTimeout(go,250);setTimeout(go,600)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]){tab=h;render()}});
 {const h=location.hash.slice(1);if(V[h])tab=h}
 
