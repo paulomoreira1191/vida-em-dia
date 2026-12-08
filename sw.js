@@ -1,5 +1,5 @@
 // Faz o app abrir mesmo sem internet.
-const CACHE = 'vida-em-dia-v3';
+const CACHE = 'vida-em-dia-v4';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
